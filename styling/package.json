@@ -1,0 +1,69 @@
+{
+  "name": "nesso-plugin-shapes",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Style nodes and links, draw annotations and export a PNG.",
+  "keywords": [
+    "nesso-plugin"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json",
+    "vite.config.ts"
+  ],
+  "type": "module",
+  "scripts": {
+    "check": "tsc",
+    "build": "npm run check && vite build"
+  },
+  "dependencies": {
+    "@nesso-how/ui": "1.0.0-beta.51",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@nesso-how/plugin": "1.0.0-beta.51",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.0",
+    "vite-plugin-css-injected-by-js": "^5.0.3"
+  },
+  "i18n": {
+    "metadata": {
+      "name": {
+        "en": "Styling"
+      },
+      "description": {
+        "en": "Style nodes and links, draw annotations and export a PNG."
+      },
+      "documentation": {
+        "en": "In Styled, click a node or link to customize it, or set defaults for all nodes or links. Drag nodes to move them. Choose Original for existing drawings over the Nesso snapshot. Each view keeps independent annotations. Export PNG saves the current design. All edits are private to this plugin and map or graph."
+      }
+    }
+  },
+  "nesso": {
+    "apiVersion": "10.0",
+    "kind": "extension",
+    "entry": "dist/index.js",
+    "writes": [],
+    "capabilities": [
+      "panels",
+      "images",
+      "storage",
+      "files"
+    ],
+    "commands": [],
+    "panels": [
+      {
+        "id": "shapes",
+        "label": {
+          "en": "Styling"
+        },
+        "icon": "layers"
+      }
+    ]
+  }
+}
